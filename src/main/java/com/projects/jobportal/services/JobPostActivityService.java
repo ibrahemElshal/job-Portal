@@ -6,8 +6,10 @@ import com.projects.jobportal.repository.JobPostActivityRepoistory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @RequiredArgsConstructor
 @Service
@@ -36,4 +38,12 @@ JobPostActivityService {
      public JobPostActivity getOne(Integer id){
         return jobPostActivityRepoistory.findById(id).orElseThrow(()->new RuntimeException("Job  not found"));
      }
+    public List<JobPostActivity> getAll() {
+        return jobPostActivityRepoistory.findAll();
+    }
+
+    public List<JobPostActivity> search(String job, String location, List<String> type, List<String> remote, LocalDate searchDate) {
+
+        return Objects.isNull(searchDate) ? jobPostActivityRepoistory.searchWithoutDate(job, location, remote, type) : jobPostActivityRepoistory.search(job, location, remote, type, searchDate);
+    }
 }

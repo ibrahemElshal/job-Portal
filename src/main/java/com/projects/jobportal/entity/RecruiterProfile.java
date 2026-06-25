@@ -12,7 +12,7 @@ import lombok.*;
 @ToString
 public class RecruiterProfile {
     @Id
-    private int userAccountId;
+    private Integer userAccountId;
 
     @OneToOne
     @JoinColumn(name = "user_account_id")

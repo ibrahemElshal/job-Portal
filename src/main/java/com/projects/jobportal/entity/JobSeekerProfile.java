@@ -14,6 +14,7 @@ import java.util.List;
 @ToString
 public class JobSeekerProfile {
     @Id
+    @Column(name = "user_account_id")
     private Integer  userAccountId;
 
     @OneToOne
